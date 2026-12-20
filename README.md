@@ -2,7 +2,7 @@
 
 [![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=alphasixtyfive&repository=vacuum-areas-card&category=plugin)
 
-A Home Assistant card for choosing mapped rooms and sending a vacuum to clean them. It puts the live map beside the room list on a wide screen and above it on a phone. The map supports pinch zoom and panning; room selection happens in the buttons below or beside it.
+Choose rooms and start cleaning directly from a Home Assistant dashboard. Show the controls on their own or include a live map with pinch zoom and panning.
 
 The card reads the vacuum's existing [area mapping](https://www.home-assistant.io/integrations/vacuum/#mapping-your-vacuum-areas-to-home-assistant-areas). Room names and icons come from Home Assistant areas. It does not need a second list of room IDs in the dashboard.
 
@@ -10,7 +10,7 @@ The card reads the vacuum's existing [area mapping](https://www.home-assistant.i
 
 - Your vacuum must support Home Assistant's [`vacuum.clean_area`](https://www.home-assistant.io/actions/vacuum.clean_area/) action.
 - Map the vacuum's segments to Home Assistant areas in the vacuum entity settings.
-- Provide an `image` entity for each map you want to show. The card does not create or edit maps.
+- If you want to show a live map, provide an `image` entity for that vacuum.
 
 ## Install
 
@@ -20,7 +20,21 @@ For a manual install, copy `vacuum-areas-card.js` to `/config/www/`. Add `/local
 
 ## Configure
 
-Add the card to a dashboard in YAML mode:
+Add the card to a dashboard in YAML mode. Each entry in `vacuums` needs a vacuum `entity`. You can also set a `name` for the tab, a `battery` sensor for the charge percentage and a `map` image for each vacuum.
+
+### Controls only
+
+For quick access to the rooms, leave out `map`. The card fits its height to the controls. Room selection still uses the vacuum's area mapping.
+
+```yaml
+type: custom:vacuum-areas-card
+vacuums:
+  - entity: vacuum.downstairs
+```
+
+### Show a map
+
+Add `map` to each vacuum that should display an image. By default, the map appears above the rooms on narrow cards and beside them on wide cards. Existing configurations keep this layout.
 
 ```yaml
 type: custom:vacuum-areas-card
@@ -35,9 +49,24 @@ vacuums:
     battery: sensor.upstairs_battery
 ```
 
-`vacuums` accepts one or more entries. Each needs a vacuum `entity` and an image `map`. `name` replaces the tab label and `battery` adds a charge percentage; both are optional. A panel view gives the map the most room, but the card also adapts to narrower containers.
+### Put the map below the controls
 
-For a dedicated full-page view, add `full_view: true` beside `type`. The card fills the panel edge to edge with square outer corners and a flush map. Omit it when placing the card among other cards; its outer corners then follow the Home Assistant theme, and the map has padding. Room and action buttons follow the theme in either layout.
+Set `map_position: bottom` alongside `type` to put the controls first at any width. In this example, Downstairs shows its map below the controls and Upstairs shows only the controls. Remove `map_position` or set it to `auto` to restore the default layout.
+
+```yaml
+type: custom:vacuum-areas-card
+map_position: bottom
+vacuums:
+  - name: Downstairs
+    entity: vacuum.downstairs
+    map: image.downstairs_map
+  - name: Upstairs
+    entity: vacuum.upstairs
+```
+
+### Full page view
+
+For a dedicated full-page view, add `full_view: true` beside `type`. The card spans the panel width with square outer corners and a flush map when present. Omit it when placing the card among other cards. Its outer corners then follow the Home Assistant theme, and the map has padding. Room and action buttons follow the theme in either layout.
 
 ```yaml
 type: custom:vacuum-areas-card
@@ -47,7 +76,9 @@ vacuums:
     map: image.downstairs_map
 ```
 
-If you already have a sensor that counts vacuum upkeep items, you can add an optional link:
+### Maintenance
+
+If you already have a sensor that counts vacuum upkeep items, you can add an optional link.
 
 ```yaml
 maintenance:
@@ -57,7 +88,11 @@ maintenance:
 
 The upkeep button appears only when that sensor has a positive numeric value. `navigation_path` must be a local Home Assistant path.
 
-Press **Clean all rooms** for a whole-home clean, or select rooms to change the main button to **Clean N rooms**. The card sends one `vacuum.clean_area` request containing the selected Home Assistant area IDs. While the vacuum is cleaning, the main button becomes **Pause**; when paused, it becomes **Resume cleaning**. **Stop** cancels the current job without sending the vacuum to the dock. Once the vacuum reports idle, choose different rooms and start a new clean. **Dock** appears when the vacuum can return to base, and the ⋯ button beside the status opens Home Assistant's native vacuum dialog. Actions follow the vacuum's state and supported features. Changing vacuums clears the current room selection.
+## Using the card
+
+Press **Clean all rooms** for a whole-home clean, or select rooms to change the main button to **Clean N rooms**. The card sends one `vacuum.clean_area` request containing the selected Home Assistant area IDs. Changing vacuums clears the current room selection.
+
+While the vacuum is cleaning, the main button becomes **Pause**. When paused, it becomes **Resume cleaning**. **Stop** cancels the current job without sending the vacuum to the dock. Once the vacuum reports idle, choose different rooms and start a new clean. **Dock** appears when the vacuum can return to base. The details button beside the status opens Home Assistant's native vacuum dialog.
 
 Rooms chosen through this card stay highlighted while that clean is running or paused. The Roborock vacuum entity does not report a job's target-room list, so jobs started elsewhere or viewed after a page reload have no highlighted targets.
 

@@ -79,19 +79,20 @@ export class VacuumAreasCard extends HTMLElement {
         </ha-card>`;
     this._tabs = this.shadowRoot.querySelector(".tabs");
     this._body = this.shadowRoot.querySelector(".body");
+    this._mapContainer = this.shadowRoot.querySelector(".map");
     this._mapViewer = this.shadowRoot.querySelector(".map-viewer");
     this._map = this.shadowRoot.querySelector(".map img");
     this._mapEmpty = this.shadowRoot.querySelector(".map-empty");
     this._mapRetryButton = this.shadowRoot.querySelector(".map-retry");
     this._map.addEventListener("error", () => {
+      if (!this._map.hasAttribute("src")) return;
       this._failedMapSrc = this._map.getAttribute("src");
       this._map.hidden = true;
+      this._mapViewer.tabIndex = -1;
       this._mapEmpty.hidden = false;
       this._mapRetryButton.hidden = false;
     });
     this._mapRetryButton.addEventListener("click", () => this._retryMap());
-    this._mapBaseSrc = "";
-    this._mapRetry = 0;
     this._zoom = 1;
     this._pan = { x: 0, y: 0 };
     this._pointers = new Map();
@@ -192,8 +193,8 @@ export class VacuumAreasCard extends HTMLElement {
       item &&
       typeof item.entity === "string" &&
       item.entity.startsWith("vacuum.") &&
-      typeof item.map === "string" &&
-      item.map.startsWith("image.") &&
+      (item.map === undefined ||
+        (typeof item.map === "string" && /^image\.\w+$/.test(item.map))) &&
       (item.battery === undefined || typeof item.battery === "string") &&
       (item.name === undefined || typeof item.name === "string");
     if (
@@ -201,7 +202,15 @@ export class VacuumAreasCard extends HTMLElement {
       !config.vacuums.length ||
       !config.vacuums.every(validVacuum)
     ) {
-      throw new Error("vacuum-areas-card needs vacuums with entity and map.");
+      throw new Error(
+        "Each vacuum needs a vacuum entity. If supplied, map must be an image entity.",
+      );
+    }
+    if (
+      config.map_position !== undefined &&
+      !["auto", "bottom"].includes(config.map_position)
+    ) {
+      throw new Error("map_position must be auto or bottom.");
     }
     if (
       config.maintenance &&
@@ -219,13 +228,13 @@ export class VacuumAreasCard extends HTMLElement {
     }
     this._config = config;
     this.toggleAttribute("full-view", config.full_view === true);
+    // Keep keyboard navigation in the same order as the visible controls.
+    if (config.map_position === "bottom") this._body.append(this._mapContainer);
+    else this._body.prepend(this._mapContainer);
     this._index = 0;
     this._selected.clear();
     this._jobs.clear();
-    this._mapBaseSrc = "";
-    this._mapRetry = 0;
-    this._failedMapSrc = null;
-    this._resetMap();
+    this._resetVacuumMap();
     this._metadata = null;
     this._roomsError = false;
     this._roomKey = null;
@@ -281,17 +290,16 @@ export class VacuumAreasCard extends HTMLElement {
       !previous ||
       connectionChanged ||
       (active &&
-        ([
-          active.entity,
-          active.map,
-          active.battery,
-          this._config.maintenance?.entity,
-        ].some(changed) ||
+        ([active.entity, active.battery, this._config.maintenance?.entity].some(
+          changed,
+        ) ||
           this._config.vacuums.some(
             (item) => !item.name && changed(item.entity),
           )))
     ) {
       this._render();
+    } else if (changed(active?.map)) {
+      this._renderMap(active);
     }
     this._loadRooms();
   }
@@ -315,10 +323,7 @@ export class VacuumAreasCard extends HTMLElement {
     if (this._busy || index === this._index) return;
     this._index = index;
     this._selected.clear();
-    this._mapBaseSrc = "";
-    this._mapRetry = 0;
-    this._failedMapSrc = null;
-    this._resetMap();
+    this._resetVacuumMap();
     this._setFeedback("");
     this._render();
   }
@@ -385,7 +390,7 @@ export class VacuumAreasCard extends HTMLElement {
   _retryMap() {
     this._mapRetry++;
     this._failedMapSrc = null;
-    this._render();
+    this._renderMap(this._config.vacuums[this._index]);
   }
 
   _label(item) {
@@ -431,7 +436,25 @@ export class VacuumAreasCard extends HTMLElement {
       );
       this._maintenance.title = "Vacuum upkeep";
     }
-    const map = this._hass?.states?.[item.map];
+    this._renderMap(item);
+    this._renderRooms();
+  }
+
+  _resetVacuumMap() {
+    const item = this._config.vacuums[this._index];
+    this._mapContainer.hidden = !item.map;
+    this.toggleAttribute(
+      "stacked",
+      !item.map || this._config.map_position === "bottom",
+    );
+    this._mapBaseSrc = "";
+    this._mapRetry = 0;
+    this._failedMapSrc = null;
+    this._resetMap();
+  }
+
+  _renderMap(item) {
+    const map = item.map && this._hass?.states?.[item.map];
     const picture = map?.attributes?.entity_picture;
     const baseSrc = picture
       ? picture +
@@ -458,7 +481,6 @@ export class VacuumAreasCard extends HTMLElement {
       "aria-label",
       `${this._label(item)} map. Pinch to zoom; double tap to reset.`,
     );
-    this._renderRooms();
   }
 
   _point(x, y) {
@@ -564,6 +586,7 @@ export class VacuumAreasCard extends HTMLElement {
   }
 
   _applyMapTransform() {
+    if (this._mapContainer.hidden) return;
     const base =
       Number.parseFloat(
         getComputedStyle(this._mapViewer).getPropertyValue("--base-scale"),

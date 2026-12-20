@@ -1,7 +1,7 @@
 /* Generated from src/. Edit the source files, then run npm run build. */
 (() => {
   // src/styles.css
-  var styles_default = ':host {\n  display: block;\n  min-width: 0;\n  width: calc(100% - 32px);\n  margin: 16px auto;\n  container-type: inline-size;\n  --vacuum-card-background: var(\n    --ha-card-background,\n    var(--card-background-color)\n  );\n  --vacuum-surface-radius: var(\n    --ha-card-border-radius,\n    var(--ha-border-radius-lg, 12px)\n  );\n}\n:host([full-view]) {\n  width: 100%;\n  margin: 0;\n  /* HA panel views set --ha-card-border-radius to 0. */\n  --vacuum-surface-radius: var(--ha-border-radius-lg, 12px);\n}\n[hidden] {\n  display: none !important;\n}\nha-card {\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n  height: calc(100dvh - var(--header-height, 56px) - 32px);\n  border-radius: var(--vacuum-surface-radius);\n  overflow: hidden;\n}\n:host([full-view]) ha-card {\n  height: calc(100dvh - var(--header-height, 56px));\n  border: 0;\n  border-radius: 0;\n  box-shadow: none;\n}\nbutton {\n  font: inherit;\n  cursor: pointer;\n}\nbutton:disabled {\n  cursor: default;\n  opacity: 0.48;\n}\nbutton:focus-visible {\n  outline: 2px solid var(--primary-color);\n  outline-offset: 2px;\n}\n.tabs {\n  display: flex;\n  gap: 4px;\n  padding: 8px 16px 0;\n  border-bottom: 1px solid var(--divider-color);\n  overflow-x: auto;\n  scrollbar-width: thin;\n}\n.tab {\n  flex: 0 0 auto;\n  max-width: min(70%, 240px);\n  min-height: 44px;\n  padding: 0 16px;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--secondary-text-color);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.tab[aria-selected="true"] {\n  color: var(--primary-text-color);\n  border-bottom-color: var(--primary-color);\n}\n.body {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(340px, 38%, 440px);\n  flex: 1;\n  min-height: 0;\n  gap: 0;\n}\n.map {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 12px;\n  overflow: hidden;\n  background: var(--vacuum-card-background);\n}\n:host([full-view]) .map {\n  padding: 0;\n}\n.map-viewer {\n  --base-scale: 1;\n  position: relative;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  background: var(--primary-background-color);\n  touch-action: pan-y;\n}\n.map-viewer:focus-visible {\n  outline: 2px solid var(--primary-color);\n  outline-offset: -2px;\n}\n.map-viewer.zoomed {\n  touch-action: none;\n  cursor: grab;\n}\n.map-viewer.zoomed:active {\n  cursor: grabbing;\n}\n.map img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  user-select: none;\n  -webkit-user-drag: none;\n}\n.map-empty {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--secondary-text-color);\n}\n.map-retry,\n.rooms-retry {\n  min-height: 44px;\n  padding: 0 16px;\n  border: 1px solid var(--divider-color);\n  border-radius: var(\n    --ha-button-border-radius,\n    var(--ha-border-radius-md, 8px)\n  );\n  background: var(--vacuum-card-background);\n  color: var(--primary-text-color);\n}\n.panel {\n  min-width: 0;\n  padding: 16px;\n  border-left: 1px solid var(--divider-color);\n  display: flex;\n  flex-direction: column;\n}\n.status {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 44px;\n  margin-bottom: 18px;\n}\n.status ha-icon {\n  color: var(--primary-color);\n  --mdc-icon-size: 24px;\n  width: 36px;\n  height: 36px;\n  flex: 0 0 36px;\n  display: grid;\n  place-items: center;\n}\n.status-copy {\n  min-width: 0;\n  flex: 1;\n}\n.status strong {\n  display: block;\n  font-size: 16px;\n  line-height: 24px;\n}\n.status span {\n  color: var(--secondary-text-color);\n  line-height: 22px;\n}\n.maintenance {\n  min-width: 44px;\n  height: 44px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 3px;\n  border: 1px solid var(--warning-color, #ff9800);\n  border-radius: var(--ha-border-radius-md, 8px);\n  background: color-mix(\n    in srgb,\n    var(--warning-color, #ff9800) 12%,\n    var(--vacuum-card-background)\n  );\n  color: var(--warning-color, #ff9800);\n}\n.maintenance ha-icon {\n  width: auto;\n  height: auto;\n  flex: none;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  --mdc-icon-size: 20px;\n}\n.maintenance span {\n  color: inherit;\n  font-size: 13px;\n  font-weight: 600;\n}\n.details {\n  display: grid;\n  place-items: center;\n  flex: 0 0 44px;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  background: transparent;\n  color: var(--secondary-text-color);\n}\n.details ha-icon {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  color: inherit;\n  --mdc-icon-size: 20px;\n}\n.rooms-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 10px;\n}\n.rooms-head strong {\n  font-size: 15px;\n}\n.selection-toggle {\n  min-height: 44px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  border: 0;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  background: transparent;\n  color: var(--primary-color);\n  padding: 0 8px;\n  font-size: 13px;\n  white-space: nowrap;\n}\n.selection-toggle ha-icon {\n  --mdc-icon-size: 17px;\n}\n.selection-toggle:hover:not(:disabled),\n.details:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.rooms {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n}\n.room {\n  min-width: 0;\n  min-height: 60px;\n  box-sizing: border-box;\n  border: 1px solid var(--divider-color);\n  border-radius: var(--vacuum-surface-radius);\n  padding: 10px 12px;\n  background: transparent;\n  color: var(--primary-text-color);\n  text-align: left;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 10px;\n}\n.room:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.room[aria-pressed="true"] {\n  border-color: var(--primary-color);\n  background: color-mix(\n    in srgb,\n    var(--primary-color) 12%,\n    var(--vacuum-card-background)\n  );\n}\n.room[aria-pressed="true"]:disabled {\n  opacity: 1;\n}\n.room-icon {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  flex: 0 0 24px;\n  color: var(--secondary-text-color);\n}\n.room-icon ha-icon {\n  --mdc-icon-size: 19px;\n}\n.room[aria-pressed="true"] .room-icon {\n  color: var(--primary-color);\n}\n.room-name {\n  min-width: 0;\n  flex: 1;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n.room-check {\n  flex: 0 0 auto;\n  color: var(--primary-color);\n  --mdc-icon-size: 17px;\n}\n.room[aria-pressed="false"] .room-check {\n  display: none;\n}\n.hint {\n  grid-column: 1 / -1;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  color: var(--secondary-text-color);\n  line-height: 22px;\n}\n.actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 24px;\n}\n.actions button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  min-width: 0;\n  min-height: 48px;\n  padding: 0 16px;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  font-size: var(--ha-font-size-m, 14px);\n  font-weight: var(--ha-font-weight-medium, 500);\n}\n.actions ha-icon {\n  --mdc-icon-size: 18px;\n}\n.actions .start {\n  flex: 1;\n  border: 1px solid transparent;\n  background: var(--ha-color-fill-primary-normal-resting, var(--primary-color));\n  color: var(--ha-color-on-primary-normal, var(--text-primary-color, white));\n}\n.actions .start:hover:not(:disabled) {\n  background: var(--ha-color-fill-primary-normal-hover, var(--primary-color));\n}\n.actions .start:active:not(:disabled) {\n  background: var(--ha-color-fill-primary-normal-active, var(--primary-color));\n}\n.actions .start:disabled {\n  opacity: 1;\n  background: var(\n    --ha-color-fill-disabled-normal-resting,\n    var(--secondary-background-color)\n  );\n  color: var(--ha-color-on-disabled-normal, var(--secondary-text-color));\n}\n.actions .stop,\n.actions .dock {\n  flex: 0 0 auto;\n  border: 1px solid var(--ha-color-border-neutral-normal, var(--divider-color));\n  background: transparent;\n  color: var(--primary-text-color);\n}\n.actions .stop:hover:not(:disabled),\n.actions .dock:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.feedback {\n  min-height: 22px;\n  margin-top: 8px;\n  color: var(--secondary-text-color);\n  font-size: 13px;\n}\n.feedback:empty {\n  display: none;\n}\n.feedback.error {\n  color: var(--error-color);\n}\n@container (max-width: 720px) {\n  ha-card,\n  :host([full-view]) ha-card {\n    height: auto;\n  }\n  .body {\n    display: flex;\n    flex: none;\n    flex-direction: column;\n    min-height: auto;\n  }\n  .map {\n    height: clamp(280px, 40dvh, 360px);\n  }\n  .map-viewer {\n    --base-scale: 1.2;\n  }\n  .panel {\n    border-left: 0;\n    border-top: 1px solid var(--divider-color);\n    padding: 16px;\n  }\n  .actions {\n    flex-wrap: wrap;\n  }\n  .actions .start {\n    flex: 1 0 100%;\n  }\n  .actions .stop,\n  .actions .dock {\n    flex: 1;\n  }\n}\n@container (max-width: 340px) {\n  .rooms {\n    grid-template-columns: 1fr;\n  }\n}\n@container (min-width: 721px) {\n  .map-viewer {\n    --base-scale: 1.1;\n  }\n}\n@container (min-width: 1700px) {\n  .map-viewer {\n    --base-scale: 1.3;\n  }\n}\n';
+  var styles_default = ':host {\n  display: block;\n  min-width: 0;\n  width: calc(100% - 32px);\n  margin: 16px auto;\n  container-type: inline-size;\n  --vacuum-card-background: var(\n    --ha-card-background,\n    var(--card-background-color)\n  );\n  --vacuum-surface-radius: var(\n    --ha-card-border-radius,\n    var(--ha-border-radius-lg, 12px)\n  );\n}\n:host([full-view]) {\n  width: 100%;\n  margin: 0;\n  /* HA panel views set --ha-card-border-radius to 0. */\n  --vacuum-surface-radius: var(--ha-border-radius-lg, 12px);\n}\n[hidden] {\n  display: none !important;\n}\nha-card {\n  display: flex;\n  flex-direction: column;\n  box-sizing: border-box;\n  height: calc(100dvh - var(--header-height, 56px) - 32px);\n  border-radius: var(--vacuum-surface-radius);\n  overflow: hidden;\n}\n:host([full-view]) ha-card {\n  height: calc(100dvh - var(--header-height, 56px));\n  border: 0;\n  border-radius: 0;\n  box-shadow: none;\n}\nbutton {\n  font: inherit;\n  cursor: pointer;\n}\nbutton:disabled {\n  cursor: default;\n  opacity: 0.48;\n}\nbutton:focus-visible {\n  outline: 2px solid var(--primary-color);\n  outline-offset: 2px;\n}\n.tabs {\n  display: flex;\n  gap: 4px;\n  padding: 8px 16px 0;\n  border-bottom: 1px solid var(--divider-color);\n  overflow-x: auto;\n  scrollbar-width: thin;\n}\n.tab {\n  flex: 0 0 auto;\n  max-width: min(70%, 240px);\n  min-height: 44px;\n  padding: 0 16px;\n  border: 0;\n  border-bottom: 2px solid transparent;\n  background: transparent;\n  color: var(--secondary-text-color);\n  font-weight: 500;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n.tab[aria-selected="true"] {\n  color: var(--primary-text-color);\n  border-bottom-color: var(--primary-color);\n}\n.body {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) clamp(340px, 38%, 440px);\n  flex: 1;\n  min-height: 0;\n  gap: 0;\n}\n.map {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  box-sizing: border-box;\n  width: 100%;\n  height: 100%;\n  min-width: 0;\n  padding: 12px;\n  overflow: hidden;\n  background: var(--vacuum-card-background);\n}\n:host([full-view]) .map {\n  padding: 0;\n}\n.map-viewer {\n  --base-scale: 1;\n  position: relative;\n  width: 100%;\n  height: 100%;\n  overflow: hidden;\n  background: var(--primary-background-color);\n  touch-action: pan-y;\n}\n.map-viewer:focus-visible {\n  outline: 2px solid var(--primary-color);\n  outline-offset: -2px;\n}\n.map-viewer.zoomed {\n  touch-action: none;\n  cursor: grab;\n}\n.map-viewer.zoomed:active {\n  cursor: grabbing;\n}\n.map img {\n  display: block;\n  width: 100%;\n  height: 100%;\n  object-fit: contain;\n  user-select: none;\n  -webkit-user-drag: none;\n}\n.map-empty {\n  position: absolute;\n  inset: 0;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 12px;\n  color: var(--secondary-text-color);\n}\n.map-retry,\n.rooms-retry {\n  min-height: 44px;\n  padding: 0 16px;\n  border: 1px solid var(--divider-color);\n  border-radius: var(\n    --ha-button-border-radius,\n    var(--ha-border-radius-md, 8px)\n  );\n  background: var(--vacuum-card-background);\n  color: var(--primary-text-color);\n}\n.panel {\n  min-width: 0;\n  padding: 16px;\n  border-left: 1px solid var(--divider-color);\n  display: flex;\n  flex-direction: column;\n}\n.status {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-height: 44px;\n  margin-bottom: 18px;\n}\n.status ha-icon {\n  color: var(--primary-color);\n  --mdc-icon-size: 24px;\n  width: 36px;\n  height: 36px;\n  flex: 0 0 36px;\n  display: grid;\n  place-items: center;\n}\n.status-copy {\n  min-width: 0;\n  flex: 1;\n}\n.status strong {\n  display: block;\n  font-size: 16px;\n  line-height: 24px;\n}\n.status span {\n  color: var(--secondary-text-color);\n  line-height: 22px;\n}\n.maintenance {\n  min-width: 44px;\n  height: 44px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 3px;\n  border: 1px solid var(--warning-color, #ff9800);\n  border-radius: var(--ha-border-radius-md, 8px);\n  background: color-mix(\n    in srgb,\n    var(--warning-color, #ff9800) 12%,\n    var(--vacuum-card-background)\n  );\n  color: var(--warning-color, #ff9800);\n}\n.maintenance ha-icon {\n  width: auto;\n  height: auto;\n  flex: none;\n  border-radius: 0;\n  background: transparent;\n  color: inherit;\n  --mdc-icon-size: 20px;\n}\n.maintenance span {\n  color: inherit;\n  font-size: 13px;\n  font-weight: 600;\n}\n.details {\n  display: grid;\n  place-items: center;\n  flex: 0 0 44px;\n  width: 44px;\n  height: 44px;\n  padding: 0;\n  border: 0;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  background: transparent;\n  color: var(--secondary-text-color);\n}\n.details ha-icon {\n  width: 20px;\n  height: 20px;\n  flex: none;\n  color: inherit;\n  --mdc-icon-size: 20px;\n}\n.rooms-head {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin-bottom: 10px;\n}\n.rooms-head strong {\n  font-size: 15px;\n}\n.selection-toggle {\n  min-height: 44px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  border: 0;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  background: transparent;\n  color: var(--primary-color);\n  padding: 0 8px;\n  font-size: 13px;\n  white-space: nowrap;\n}\n.selection-toggle ha-icon {\n  --mdc-icon-size: 17px;\n}\n.selection-toggle:hover:not(:disabled),\n.details:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.rooms {\n  display: grid;\n  grid-template-columns: repeat(2, minmax(0, 1fr));\n  gap: 10px;\n}\n.room {\n  min-width: 0;\n  min-height: 60px;\n  box-sizing: border-box;\n  border: 1px solid var(--divider-color);\n  border-radius: var(--vacuum-surface-radius);\n  padding: 10px 12px;\n  background: transparent;\n  color: var(--primary-text-color);\n  text-align: left;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  gap: 10px;\n}\n.room:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.room[aria-pressed="true"] {\n  border-color: var(--primary-color);\n  background: color-mix(\n    in srgb,\n    var(--primary-color) 12%,\n    var(--vacuum-card-background)\n  );\n}\n.room[aria-pressed="true"]:disabled {\n  opacity: 1;\n}\n.room-icon {\n  display: grid;\n  place-items: center;\n  width: 24px;\n  height: 24px;\n  flex: 0 0 24px;\n  color: var(--secondary-text-color);\n}\n.room-icon ha-icon {\n  --mdc-icon-size: 19px;\n}\n.room[aria-pressed="true"] .room-icon {\n  color: var(--primary-color);\n}\n.room-name {\n  min-width: 0;\n  flex: 1;\n  font-size: 14px;\n  font-weight: 500;\n  line-height: 18px;\n  overflow-wrap: anywhere;\n}\n.room-check {\n  flex: 0 0 auto;\n  color: var(--primary-color);\n  --mdc-icon-size: 17px;\n}\n.room[aria-pressed="false"] .room-check {\n  display: none;\n}\n.hint {\n  grid-column: 1 / -1;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  color: var(--secondary-text-color);\n  line-height: 22px;\n}\n.actions {\n  display: flex;\n  gap: 10px;\n  margin-top: 24px;\n}\n.actions button {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 4px;\n  min-width: 0;\n  min-height: 48px;\n  padding: 0 16px;\n  border-radius: var(--ha-border-radius-pill, 9999px);\n  font-size: var(--ha-font-size-m, 14px);\n  font-weight: var(--ha-font-weight-medium, 500);\n}\n.actions ha-icon {\n  --mdc-icon-size: 18px;\n}\n.actions .start {\n  flex: 1;\n  border: 1px solid transparent;\n  background: var(--ha-color-fill-primary-normal-resting, var(--primary-color));\n  color: var(--ha-color-on-primary-normal, var(--text-primary-color, white));\n}\n.actions .start:hover:not(:disabled) {\n  background: var(--ha-color-fill-primary-normal-hover, var(--primary-color));\n}\n.actions .start:active:not(:disabled) {\n  background: var(--ha-color-fill-primary-normal-active, var(--primary-color));\n}\n.actions .start:disabled {\n  opacity: 1;\n  background: var(\n    --ha-color-fill-disabled-normal-resting,\n    var(--secondary-background-color)\n  );\n  color: var(--ha-color-on-disabled-normal, var(--secondary-text-color));\n}\n.actions .stop,\n.actions .dock {\n  flex: 0 0 auto;\n  border: 1px solid var(--ha-color-border-neutral-normal, var(--divider-color));\n  background: transparent;\n  color: var(--primary-text-color);\n}\n.actions .stop:hover:not(:disabled),\n.actions .dock:hover:not(:disabled) {\n  background: var(\n    --ha-color-fill-neutral-quiet-hover,\n    var(--secondary-background-color)\n  );\n}\n.feedback {\n  min-height: 22px;\n  margin-top: 8px;\n  color: var(--secondary-text-color);\n  font-size: 13px;\n}\n.feedback:empty {\n  display: none;\n}\n.feedback.error {\n  color: var(--error-color);\n}\n:host([stacked]) ha-card {\n  height: auto;\n}\n:host([stacked]) .body {\n  display: block;\n  flex: none;\n}\n:host([stacked]) .panel {\n  border: 0;\n}\n:host([stacked]) .map {\n  height: clamp(280px, 40dvh, 360px);\n  border-top: 1px solid var(--divider-color);\n}\n@container (max-width: 720px) {\n  ha-card,\n  :host([full-view]) ha-card {\n    height: auto;\n  }\n  .body {\n    display: flex;\n    flex: none;\n    flex-direction: column;\n    min-height: auto;\n  }\n  .map {\n    height: clamp(280px, 40dvh, 360px);\n  }\n  .map-viewer {\n    --base-scale: 1.2;\n  }\n  .panel {\n    border-left: 0;\n    border-top: 1px solid var(--divider-color);\n    padding: 16px;\n  }\n  .actions {\n    flex-wrap: wrap;\n  }\n  .actions .start {\n    flex: 1 0 100%;\n  }\n  .actions .stop,\n  .actions .dock {\n    flex: 1;\n  }\n}\n@container (max-width: 340px) {\n  .rooms {\n    grid-template-columns: 1fr;\n  }\n}\n@container (min-width: 721px) {\n  :host([stacked]) .rooms {\n    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  }\n  :host([stacked]) .actions {\n    width: min(100%, 440px);\n    align-self: center;\n  }\n  :host([stacked]) .feedback {\n    text-align: center;\n  }\n  .map-viewer {\n    --base-scale: 1.1;\n  }\n}\n@container (min-width: 1700px) {\n  .map-viewer {\n    --base-scale: 1.3;\n  }\n}\n';
 
   // src/card.js
   var VACUUM_FEATURE = {
@@ -79,19 +79,20 @@
         </ha-card>`;
       this._tabs = this.shadowRoot.querySelector(".tabs");
       this._body = this.shadowRoot.querySelector(".body");
+      this._mapContainer = this.shadowRoot.querySelector(".map");
       this._mapViewer = this.shadowRoot.querySelector(".map-viewer");
       this._map = this.shadowRoot.querySelector(".map img");
       this._mapEmpty = this.shadowRoot.querySelector(".map-empty");
       this._mapRetryButton = this.shadowRoot.querySelector(".map-retry");
       this._map.addEventListener("error", () => {
+        if (!this._map.hasAttribute("src")) return;
         this._failedMapSrc = this._map.getAttribute("src");
         this._map.hidden = true;
+        this._mapViewer.tabIndex = -1;
         this._mapEmpty.hidden = false;
         this._mapRetryButton.hidden = false;
       });
       this._mapRetryButton.addEventListener("click", () => this._retryMap());
-      this._mapBaseSrc = "";
-      this._mapRetry = 0;
       this._zoom = 1;
       this._pan = { x: 0, y: 0 };
       this._pointers = /* @__PURE__ */ new Map();
@@ -189,9 +190,14 @@
       });
     }
     setConfig(config) {
-      const validVacuum = (item) => item && typeof item.entity === "string" && item.entity.startsWith("vacuum.") && typeof item.map === "string" && item.map.startsWith("image.") && (item.battery === void 0 || typeof item.battery === "string") && (item.name === void 0 || typeof item.name === "string");
+      const validVacuum = (item) => item && typeof item.entity === "string" && item.entity.startsWith("vacuum.") && (item.map === void 0 || typeof item.map === "string" && /^image\.\w+$/.test(item.map)) && (item.battery === void 0 || typeof item.battery === "string") && (item.name === void 0 || typeof item.name === "string");
       if (!Array.isArray(config?.vacuums) || !config.vacuums.length || !config.vacuums.every(validVacuum)) {
-        throw new Error("vacuum-areas-card needs vacuums with entity and map.");
+        throw new Error(
+          "Each vacuum needs a vacuum entity. If supplied, map must be an image entity."
+        );
+      }
+      if (config.map_position !== void 0 && !["auto", "bottom"].includes(config.map_position)) {
+        throw new Error("map_position must be auto or bottom.");
       }
       if (config.maintenance && (typeof config.maintenance.entity !== "string" || typeof config.maintenance.navigation_path !== "string" || !/^\/(?!\/)/.test(config.maintenance.navigation_path))) {
         throw new Error("maintenance needs an entity and local navigation_path.");
@@ -201,13 +207,12 @@
       }
       this._config = config;
       this.toggleAttribute("full-view", config.full_view === true);
+      if (config.map_position === "bottom") this._body.append(this._mapContainer);
+      else this._body.prepend(this._mapContainer);
       this._index = 0;
       this._selected.clear();
       this._jobs.clear();
-      this._mapBaseSrc = "";
-      this._mapRetry = 0;
-      this._failedMapSrc = null;
-      this._resetMap();
+      this._resetVacuumMap();
       this._metadata = null;
       this._roomsError = false;
       this._roomKey = null;
@@ -249,15 +254,14 @@
       const before = previous?.states;
       const after = hass?.states;
       const changed = (id) => id && before?.[id] !== after?.[id];
-      if (!previous || connectionChanged || active && ([
-        active.entity,
-        active.map,
-        active.battery,
-        this._config.maintenance?.entity
-      ].some(changed) || this._config.vacuums.some(
+      if (!previous || connectionChanged || active && ([active.entity, active.battery, this._config.maintenance?.entity].some(
+        changed
+      ) || this._config.vacuums.some(
         (item) => !item.name && changed(item.entity)
       ))) {
         this._render();
+      } else if (changed(active?.map)) {
+        this._renderMap(active);
       }
       this._loadRooms();
     }
@@ -278,10 +282,7 @@
       if (this._busy || index === this._index) return;
       this._index = index;
       this._selected.clear();
-      this._mapBaseSrc = "";
-      this._mapRetry = 0;
-      this._failedMapSrc = null;
-      this._resetMap();
+      this._resetVacuumMap();
       this._setFeedback("");
       this._render();
     }
@@ -333,7 +334,7 @@
     _retryMap() {
       this._mapRetry++;
       this._failedMapSrc = null;
-      this._render();
+      this._renderMap(this._config.vacuums[this._index]);
     }
     _label(item) {
       return item.name || this._hass?.states?.[item.entity]?.attributes?.friendly_name || item.entity;
@@ -363,7 +364,23 @@
         );
         this._maintenance.title = "Vacuum upkeep";
       }
-      const map = this._hass?.states?.[item.map];
+      this._renderMap(item);
+      this._renderRooms();
+    }
+    _resetVacuumMap() {
+      const item = this._config.vacuums[this._index];
+      this._mapContainer.hidden = !item.map;
+      this.toggleAttribute(
+        "stacked",
+        !item.map || this._config.map_position === "bottom"
+      );
+      this._mapBaseSrc = "";
+      this._mapRetry = 0;
+      this._failedMapSrc = null;
+      this._resetMap();
+    }
+    _renderMap(item) {
+      const map = item.map && this._hass?.states?.[item.map];
       const picture = map?.attributes?.entity_picture;
       const baseSrc = picture ? picture + (picture.includes("?") ? "&" : "?") + "state=" + encodeURIComponent(map.state) : "";
       if (baseSrc !== this._mapBaseSrc) {
@@ -383,7 +400,6 @@
         "aria-label",
         `${this._label(item)} map. Pinch to zoom; double tap to reset.`
       );
-      this._renderRooms();
     }
     _point(x, y) {
       const rect = this._mapViewer.getBoundingClientRect();
@@ -473,6 +489,7 @@
       this._applyMapTransform();
     }
     _applyMapTransform() {
+      if (this._mapContainer.hidden) return;
       const base = Number.parseFloat(
         getComputedStyle(this._mapViewer).getPropertyValue("--base-scale")
       ) || 1;

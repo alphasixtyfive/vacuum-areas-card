@@ -25,10 +25,23 @@ function cardWithoutDom() {
   const card = Object.create(Card.prototype);
   card._selected = new Set();
   card._jobs = new Map();
-  card.toggleAttribute = (name, force) => {
-    card.fullViewAttribute = name === "full-view" && force;
+  card._mapContainer = {};
+  card._body = {
+    append(element) {
+      this.last = element;
+    },
+    prepend(element) {
+      this.first = element;
+      this.last = null;
+    },
+    setAttribute() {},
   };
-  card._tabs = { replaceChildren() {}, append() {} };
+  card.attributes = new Set();
+  card.toggleAttribute = (name, force) => {
+    if (force) card.attributes.add(name);
+    else card.attributes.delete(name);
+  };
+  card._tabs = { children: [], replaceChildren() {}, append() {} };
   card._resetMap = () => {};
   card._render = () => {};
   card._loadRooms = () => {};
@@ -62,17 +75,20 @@ function cardWithControls(state, selected = []) {
   return card;
 }
 
-test("configuration needs a vacuum and map, with optional extras", () => {
+test("configuration needs a vacuum and accepts an optional image map", () => {
   const card = cardWithoutDom();
   assert.throws(() => card.setConfig({ vacuums: [] }));
   assert.throws(() =>
     card.setConfig({ vacuums: [{ entity: "light.robot", map: "image.map" }] }),
   );
-  assert.throws(() =>
-    card.setConfig({
-      vacuums: [{ entity: "vacuum.robot", map: "sensor.map" }],
-    }),
-  );
+  for (const map of ["sensor.map", "image.", "", false, null, 1]) {
+    assert.throws(() =>
+      card.setConfig({ vacuums: [{ entity: "vacuum.robot", map }] }),
+    );
+  }
+  card.setConfig({ vacuums: [{ entity: "vacuum.robot" }] });
+  assert.equal(card._mapContainer.hidden, true);
+  assert.equal(card.attributes.has("stacked"), true);
   assert.throws(() =>
     card.setConfig({
       vacuums: [{ entity: "vacuum.robot", map: "image.map" }],
@@ -84,20 +100,41 @@ test("configuration needs a vacuum and map, with optional extras", () => {
   );
   card.setConfig({ vacuums: [{ entity: "vacuum.robot", map: "image.map" }] });
   assert.equal(card._config.vacuums[0].entity, "vacuum.robot");
-  assert.equal(card.fullViewAttribute, false);
+  assert.equal(card.attributes.has("full-view"), false);
+  assert.equal(card.attributes.has("stacked"), false);
+  assert.equal(card._mapContainer.hidden, false);
   card.setConfig({
     full_view: true,
     vacuums: [{ entity: "vacuum.robot", map: "image.map" }],
   });
-  assert.equal(card.fullViewAttribute, true);
+  assert.equal(card.attributes.has("full-view"), true);
   card.setConfig({ vacuums: [{ entity: "vacuum.robot", map: "image.map" }] });
-  assert.equal(card.fullViewAttribute, false);
+  assert.equal(card.attributes.has("full-view"), false);
   assert.throws(() =>
     card.setConfig({
       full_view: "true",
       vacuums: [{ entity: "vacuum.robot", map: "image.map" }],
     }),
   );
+});
+
+test("map placement follows configuration changes and rejects invalid values", () => {
+  const card = cardWithoutDom();
+  const vacuums = [{ entity: "vacuum.robot", map: "image.robot" }];
+  for (const map_position of ["below", "", false, null]) {
+    assert.throws(
+      () => card.setConfig({ vacuums, map_position }),
+      /map_position/,
+    );
+  }
+  card.setConfig({ vacuums, map_position: "bottom", full_view: true });
+  assert.equal(card._body.last, card._mapContainer);
+  assert.equal(card.attributes.has("stacked"), true);
+  assert.equal(card.attributes.has("full-view"), true);
+  assert.equal(card._mapContainer.hidden, false);
+  card.setConfig({ vacuums, map_position: "auto" });
+  assert.equal(card._body.first, card._mapContainer);
+  assert.equal(card.attributes.has("stacked"), false);
 });
 
 test("rooms come from the vacuum mapping and Home Assistant areas", async () => {
@@ -258,13 +295,10 @@ test("failed area lookup waits for an explicit retry", async () => {
   assert.equal(card._metadata[0][0].name, "Kitchen");
 });
 
-test("a failed map can retry the same entity picture", () => {
-  const card = Object.create(Card.prototype);
+function cardWithMap() {
+  const card = cardWithoutDom();
   const attributes = new Map();
-  card._config = {
-    vacuums: [{ name: "Robot", entity: "vacuum.robot", map: "image.map" }],
-  };
-  card._index = 0;
+  delete card._render;
   card._hass = {
     states: {
       "vacuum.robot": { state: "idle" },
@@ -274,8 +308,6 @@ test("a failed map can retry the same entity picture", () => {
       },
     },
   };
-  card._tabs = { children: [] };
-  card._body = { setAttribute() {} };
   card._statusName = {};
   card._statusDetail = {};
   card._maintenance = {};
@@ -289,12 +321,20 @@ test("a failed map can retry the same entity picture", () => {
   card._mapEmpty = {};
   card._mapRetryButton = {};
   card._mapViewer = { setAttribute() {} };
-  card._mapBaseSrc = "";
-  card._mapRetry = 0;
   card._renderRooms = () => {};
+  card._setFeedback = () => {};
+  card.setConfig({
+    vacuums: [
+      { name: "Robot", entity: "vacuum.robot", map: "image.map" },
+      { entity: "vacuum.upstairs" },
+    ],
+  });
+  return card;
+}
 
-  card._render();
-  const firstSrc = attributes.get("src");
+test("a failed map can retry the same entity picture", () => {
+  const card = cardWithMap();
+  const firstSrc = card._map.getAttribute("src");
   card._failedMapSrc = firstSrc;
   card._render();
   assert.equal(card._map.hidden, true);
@@ -303,7 +343,61 @@ test("a failed map can retry the same entity picture", () => {
   card._retryMap();
   assert.equal(card._map.hidden, false);
   assert.equal(card._mapRetryButton.hidden, true);
-  assert.equal(attributes.get("src"), `${firstSrc}&retry=1`);
+  assert.equal(card._map.getAttribute("src"), `${firstSrc}&retry=1`);
+});
+
+test("map updates refresh only the image and skip floors without maps", () => {
+  const card = cardWithMap();
+  let renders = 0;
+  card._renderRooms = () => renders++;
+  const updateImage = (state) => {
+    const states = card._hass.states;
+    card.hass = {
+      states: {
+        ...states,
+        "image.map": { ...states["image.map"], state },
+      },
+    };
+  };
+  updateImage("new");
+  assert.match(card._map.getAttribute("src"), /state=new$/);
+  card._retryMap();
+  assert.equal(renders, 0);
+  card._selectVacuum(1);
+  assert.equal(renders, 1);
+  updateImage("newer");
+  assert.equal(card._map.getAttribute("src"), undefined);
+  assert.equal(renders, 1);
+});
+
+test("switching to controls only clears the picture and retry state, then restores the map", () => {
+  const card = cardWithMap();
+  const src = card._map.getAttribute("src");
+  assert.ok(src);
+  card._retryMap();
+  card._failedMapSrc = card._map.getAttribute("src");
+  card._selectVacuum(1);
+  assert.equal(card._mapContainer.hidden, true);
+  assert.equal(card.attributes.has("stacked"), true);
+  assert.equal(card._map.getAttribute("src"), undefined);
+  assert.equal(card._mapViewer.tabIndex, -1);
+  assert.equal(card._mapRetryButton.hidden, true);
+  assert.equal(card._failedMapSrc, null);
+  card._selectVacuum(0);
+  assert.equal(card._mapContainer.hidden, false);
+  assert.equal(card.attributes.has("stacked"), false);
+  assert.equal(card._map.getAttribute("src"), src);
+  assert.equal(card._mapViewer.tabIndex, 0);
+});
+
+test("a configured map without an image still shows the unavailable message", () => {
+  const card = cardWithMap();
+  delete card._hass.states["image.map"];
+  card._render();
+  assert.equal(card._mapContainer.hidden, false);
+  assert.equal(card._mapEmpty.hidden, false);
+  assert.equal(card._mapRetryButton.hidden, true);
+  assert.equal(card._mapViewer.tabIndex, -1);
 });
 
 test("map gestures leave retry controls and failed maps alone", () => {
@@ -339,7 +433,7 @@ test("map gestures leave retry controls and failed maps alone", () => {
 
 test("a pending clean request holds the current vacuum and selection", () => {
   const card = cardWithoutDom();
-  card._index = 0;
+  card.setConfig({ vacuums: [{ entity: "vacuum.a" }, { entity: "vacuum.b" }] });
   card._busy = true;
   card._selected.add("kitchen");
   card._setFeedback = () => {};

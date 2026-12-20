@@ -406,6 +406,20 @@ button:focus-visible {
 .feedback.error {
   color: var(--error-color);
 }
+:host([stacked]) ha-card {
+  height: auto;
+}
+:host([stacked]) .body {
+  display: block;
+  flex: none;
+}
+:host([stacked]) .panel {
+  border: 0;
+}
+:host([stacked]) .map {
+  height: clamp(280px, 40dvh, 360px);
+  border-top: 1px solid var(--divider-color);
+}
 @container (max-width: 720px) {
   ha-card,
   :host([full-view]) ha-card {
@@ -445,6 +459,16 @@ button:focus-visible {
   }
 }
 @container (min-width: 721px) {
+  :host([stacked]) .rooms {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  :host([stacked]) .actions {
+    width: min(100%, 440px);
+    align-self: center;
+  }
+  :host([stacked]) .feedback {
+    text-align: center;
+  }
   .map-viewer {
     --base-scale: 1.1;
   }

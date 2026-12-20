@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.8 (20 December 2026)
+
+* Omit `map` for any vacuum to show just the rooms and controls.
+* Set `map_position: bottom` on the card to show maps below the controls. Existing configurations keep their layout.
+* Refresh the map without redrawing the room controls.
+
 ## 0.1.7 — 20 November 2026
 
 - Show the selected floor's rooms as soon as its mapping loads.
